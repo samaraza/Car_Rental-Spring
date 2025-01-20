@@ -1,0 +1,24 @@
+<div class="container">
+     <h1 class="text-primary bg-warning text-center">Mon application</h1>
+     
+     <div class="dropdown">
+          <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+               Gestio employes
+          </button>
+          
+     
+          <ul class="dropdown-menu">
+               <li>
+                    <a class="nav-link" routerLink="ListeEmployes" routerLinkActive="active">
+                         <button class="dropdown-item" type="button">Liste Employes</button>
+                    </a>
+               </li>
+               <li><button class="dropdown-item" type="button">.........</button></li>
+          </ul>
+     </div>
+     <main class="main">
+          <router-outlet></router-outlet>
+
+     </main>
+     
+</div>

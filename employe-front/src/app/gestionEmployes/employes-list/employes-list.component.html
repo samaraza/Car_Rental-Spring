@@ -1,0 +1,101 @@
+<h2>Liste des employe</h2>
+<button class="bg-success" (click)="openModalAdd(templateAdd)"> Ajouter employe</button>
+<div class="text-danger" *ngIf="Employes.length==0"></div>
+
+<table class="table table-striped" >
+    <thead>
+        <tr>
+            <th>Nom</th> <th>Prenom</th> <th>Telophone</th> <th>Email</th><th>Date de naissance</th>
+            <th> Action</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let emp of Employes">
+            <td style="display: none;">{{ emp.id }}/td>
+            
+            <td>{{ emp.nom | uppercase }}</td>
+            <td>{{ emp.prenom  | uppercase}}</td>
+            <td>{{ emp.tel }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.datenaissance | date:'dd/MM/yyyy'}}</td>
+            <td><button class="bg-primary">Editer</button>
+                <button class="bg-danger">Supprimer</button>
+            </td>
+            
+
+        </tr>
+    </tbody>
+</table>
+<ng-template #templateAdd>
+    <div class="modal-header">
+        <h4 class="modal-title pull-left">Ajouter employe </h4>
+
+    </div>
+    <div class="modal-body">
+
+<form #createForm="ngForm">
+    <!-- Champ Nom -->
+    <div class="from-group">
+        <label for="nom">Nom:</label>
+        <input type="text" class="from-control" id="nom" placeholder="Nom employe"
+               [(ngModel)]="employe.nom" name="nom" required pattern="[a-zA-Z]+">
+        <div *ngIf="createForm.controls['nom']?.invalid && createForm.controls['nom']?.touched"
+             class="text-danger">Nom Invalid</div>
+    </div>
+
+    <!-- Champ Prenom -->
+    <div class="from-group">
+        <label for="prenom">Prenom:</label>
+        <input type="text" class="from-control" id="prenom" placeholder="Prenom employe"
+               [(ngModel)]="employe.prenom" name="prenom" required pattern="[a-zA-Z]+">
+        <div *ngIf="createForm.controls['prenom']?.invalid && createForm.controls['prenom']?.touched"
+             class="text-danger">Prenom Invalid</div>
+    </div>
+
+    <!-- Champ Telephone -->
+    <div class="from-group">
+        <label for="tel">Telephone:</label>
+        <input type="tel" class="from-control" id="tel" placeholder="Telephone employe"
+               [(ngModel)]="employe.tel" name="tel" required pattern="[0-9]{8}">
+        <div *ngIf="createForm.controls['tel']?.invalid && createForm.controls['tel']?.touched"
+             class="text-danger">Telephone Invalid</div>
+    </div>
+
+    <!-- Champ Email -->
+    <div class="from-group">
+        <label for="email">Email:</label>
+        <input type="email" class="from-control" id="email" placeholder="Email employe"
+               [(ngModel)]="employe.email" name="email" required
+               pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}">
+        <div *ngIf="createForm.controls['email']?.invalid && createForm.controls['email']?.touched"
+             class="text-danger">Email Invalid</div>
+    </div>
+
+    <!-- Champ Date de naissance -->
+    <div class="from-group">
+        <label for="datenaissance">Date de naissance:</label>
+        <input type="date" class="from-control" id="datenaissance" placeholder="Date de naissance"
+               [(ngModel)]="employe.datenaissance" name="datenaissance" required>
+        <div *ngIf="createForm.controls['datenaissance']?.invalid && createForm.controls['datenaissance']?.touched"
+             class="text-danger">Date de naissance invalide</div>
+    </div>
+
+    <!-- Bouton Soumettre -->
+    <button type="submit" class="btn btn-primary">Ajouter Employe</button>
+</form>
+
+<!-- Fin du formulaire -->
+
+<ng-template>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary">Close</button>
+    </div>
+</ng-template>
+
+
+
+
+
+
+
