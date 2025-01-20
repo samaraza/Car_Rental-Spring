@@ -12,7 +12,7 @@
     </thead>
     <tbody>
         <tr *ngFor="let emp of Employes">
-            <td style="display: none;">{{ emp.id }}/td>
+            <td style="display: none;">{{ emp.id }}</td>
             
             <td>{{ emp.nom | uppercase }}</td>
             <td>{{ emp.prenom  | uppercase}}</td>
@@ -34,8 +34,15 @@
     </div>
     <div class="modal-body">
 
-<form #createForm="ngForm">
+<form #createForm="ngForm" (ngSubmit)="onSubmit(createForm)">
     <!-- Champ Nom -->
+    <div class="from-group" style="display: none;">
+        <label for="nom">Id:</label>
+        <input type="text" class="from-control" id="id"
+               [(ngModel)]="employe.id" name="id" required >
+        
+             
+    </div>
     <div class="from-group">
         <label for="nom">Nom:</label>
         <input type="text" class="from-control" id="nom" placeholder="Nom employe"
@@ -75,21 +82,21 @@
     <!-- Champ Date de naissance -->
     <div class="from-group">
         <label for="datenaissance">Date de naissance:</label>
-        <input type="date" class="from-control" id="datenaissance" placeholder="Date de naissance"
-               [(ngModel)]="employe.datenaissance" name="datenaissance" required>
-        <div *ngIf="createForm.controls['datenaissance']?.invalid && createForm.controls['datenaissance']?.touched"
-             class="text-danger">Date de naissance invalide</div>
+        <input type="date" class="from-control" id="datenaissance"
+               [(ngModel)]="employe.datenaissance" name="datenaissance" required pattern="[0-9]{4}\-[0-9]{2}\-[0-9]{2}" >
+        <div class="text-danger" *ngIf="isDateNaissanceInvalid()">Date Invalid</div> 
+        
     </div>
 
     <!-- Bouton Soumettre -->
-    <button type="submit" class="btn btn-primary">Ajouter Employe</button>
+    <button type="submit" class="btn btn-primary" [disabled]="!createForm.valid ||isDateNaissanceInvalid()">Ajouter Employe</button>
 </form>
 
 <!-- Fin du formulaire -->
 
 <ng-template>
     <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary">Close</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="modalRefAdd.close()">Close</button>
     </div>
 </ng-template>
 

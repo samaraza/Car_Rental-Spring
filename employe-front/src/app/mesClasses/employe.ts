@@ -14,7 +14,7 @@ export class Employe {
        this.prenom = prenom;
        this.tel = tel;
        this.email = email;
-       this.datenaissance = this.datenaissance;
+       this.datenaissance = datenaissance;
     }
 
 }
