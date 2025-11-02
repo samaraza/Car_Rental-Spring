@@ -1,0 +1,79 @@
+.parent {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 90vh;
+    background-color: #f5f5f5;
+    padding-top: 40px;
+  }
+  
+  .child {
+    padding: 30px;
+    width: 90%;
+    max-width: 700px;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 12px;
+  }
+  
+  .imgDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+  
+    img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+  }
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #003366;
+  }
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  input[nz-input],
+  textarea[nz-input],
+  nz-select {
+    width: 100%;
+  }
+  
+  button {
+    width: 100%;
+    background-color: #003366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #0055a5;
+  }
+  
+  /* ✅ Responsive (للشاشات الصغيرة مثل الهاتف) */
+  @media (max-width: 768px) {
+    .child {
+      padding: 20px;
+      max-width: 90%;
+    }
+  
+    .imgDiv img {
+      max-width: 100%;
+      object-fit: contain;
+    }
+  }

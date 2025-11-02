@@ -1,0 +1,160 @@
+
+
+
+.child {
+    padding: 20px;
+    width: 780px;
+    background-color: white;
+    background: white;
+    box-shadow: 1px 1px 15px -7px rgba(0,0,0, 0.1);
+    border-radius: 5px;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+.row {
+    padding: 30px;
+    width: 780px;
+    background-color: white;
+    background: white;
+    border-radius: 5px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+}
+
+i {
+    font-size: 20px;
+    font-weight: bold;
+    
+}
+
+.vertica-center {
+    margin: 0px;
+    position: absolute;
+    top: 50%;
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50);
+   
+}
+
+
+tr{
+    padding: 5px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+p {
+    margin-bottom: 0em;
+    
+}
+
+
+hr {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+h2:hover {
+    text-decoration-line: underline;
+}
+
+
+.pagination {
+    width: 780px; 
+    border-radius: 5px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 20px;
+    margin-top: 20px;
+}
+
+
+
+
+
+
+
+.dashboard-filter {
+    margin-top: 40px;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    padding: 25px 30px;
+    width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+  
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+  
+    .filter-grid {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 30px;
+    }
+  
+    .filter-select-dropdown {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+  
+      nz-form-item {
+        margin: 0;
+  
+        nz-form-label {
+          font-weight: 500;
+          color: #333;
+          margin-right: 5px;
+        }
+  
+        nz-date-picker {
+          width: 150px; // ✅ أصغر من قبل
+        }
+      }
+    }
+  
+    .filterBtn {
+      background-color: #000; // ✅ أسود
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-weight: 500;
+      padding: 8px 20px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      height: 38px;
+  
+      &:hover {
+        background-color: #333; // رمادي غامق عند المرور
+      }
+    }
+  }
+  
+  /* 📱 التصميم المتجاوب */
+  @media (max-width: 768px) {
+    .dashboard-filter {
+      width: 95%;
+      padding: 20px;
+  
+      .filter-grid {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+      }
+  
+      .filter-select-dropdown {
+        flex-direction: column;
+        gap: 15px;
+      }
+  
+      .filterBtn {
+        width: 100%;
+      }
+    }
+  }
+  
